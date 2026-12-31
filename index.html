@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#112a24">
+  <title>StickRUA: From Mind to Humanoid Motion with Stick Figures</title>
+  <link rel="stylesheet" href="site-assets/style.css?v=21">
+  <script defer src="site-assets/catalog.js?v=15"></script>
+  <script defer src="site-assets/motion.js?v=15"></script>
+  <script defer src="site-assets/gallery.js?v=21"></script>
+</head>
+<body>
+<main>
+  <header class="hero" id="overview">
+    <div class="cover">
+      <div class="titleBlock">
+        <h1 lang="en">
+          <span class="wordmark"><svg id="runner" viewBox="0 0 100 108" aria-hidden="true"></svg><span>Stick<em>RUA</em><span class="sr">:</span></span></span>
+          <span class="paperTitle"><span>From Mind</span> <span>to Humanoid Motion</span> <span>with Stick Figures</span></span>
+        </h1>
+      </div>
+      <div class="wall">
+        <canvas id="ambient" width="96" height="54" aria-hidden="true"></canvas>
+        <video id="wall" aria-hidden="true" muted autoplay loop playsinline preload="auto" poster="site-assets/demo-wall.jpg?v=20" src="site-assets/demo-wall.mp4?v=20"></video>
+        <button class="round" id="wallToggle" aria-label="Pause cover video" title="Pause cover video">Ⅱ</button>
+      </div>
+    </div>
+    <div class="byline wrap">
+      <ul class="authors" aria-label="Authors">
+        <li>Liang Qin<sup>1,2</sup></li>
+        <li>Haolin Song<sup>2</sup></li>
+        <li>Sen Xu<sup>2</sup></li>
+        <li>Delong Li<sup>2</sup></li>
+        <li>Min Wang<sup>3,†</sup></li>
+        <li>Wengang Zhou<sup>1</sup></li>
+        <li>Zhihui Peng<sup>2,†</sup></li>
+        <li>Houqiang Li<sup>1</sup></li>
+      </ul>
+      <ul class="affiliations" aria-label="Affiliations">
+        <li><sup>1</sup>University of Science and Technology of China</li>
+        <li><sup>2</sup>AGIBOT Innovation (Shanghai) Technology Co., Ltd.</li>
+        <li><sup>3</sup>Institute of Artificial Intelligence, Hefei Comprehensive National Science Center</li>
+      </ul>
+      <p class="roles"><span>Project Lead: Haolin Song</span><span><sup>†</sup>Corresponding authors</span></p>
+    </div>
+  </header>
+
+  <section class="wrap" id="framework" aria-labelledby="methodTitle">
+    <div class="sectionHead">
+      <h2 id="methodTitle">Framework</h2>
+    </div>
+    <figure class="method">
+      <div class="methodCanvas"><div id="figure">
+        <img src="site-assets/framework.png" alt="System 2 generates synchronized trajectories for the head, pelvis, wrists, and ankles and selects a tracking condition. StickMimic uses all six trajectories to produce joint targets at 50 Hz. The agent observes the outcome before planning the next stage.">
+        <svg viewBox="0 0 1100 429" aria-hidden="true">
+          <g data-stage="0" color="#2071bd">
+            <rect width="322" height="387"/>
+            <path d="M107 66H142V179H157"/>
+            <path d="M112 124H134V100H157 M108 194H134V100H157"/>
+            <path d="M130 334H157"/>
+            <path d="M233 128V152 M233 305V283"/>
+          </g>
+          <g data-stage="1" color="#008975">
+            <rect x="330" width="230" height="387"/>
+            <path d="M310 246H327V63H340"/>
+            <path d="M310 267H335V214H343"/>
+            <path d="M347 152H539"/>
+          </g>
+          <g data-stage="2" color="#1773bd">
+            <rect x="568" width="337" height="387"/>
+            <path d="M550 101H579"/>
+            <path d="M634 100H659 M710 100H733 M752 100H797"/>
+            <path d="M550 101H564V178H576"/>
+            <path d="M548 214H576"/>
+            <path d="M780 350H802L838 303H863V243"/>
+            <path d="M896 141H926"/>
+          </g>
+          <g data-stage="3" color="#8154b5">
+            <rect x="914" width="186" height="387"/>
+            <path d="M985 225V241"/>
+            <path d="M1046 224V230H1090V343H1076"/>
+            <path d="M926 267H910V379H566V231H576"/>
+            <path d="M1002 362V410H233V367"/>
+          </g>
+        </svg>
+      </div></div>
+      <div class="methodTrack">
+        <button id="methodPlay" aria-label="Pause framework animation" title="Pause framework animation">Ⅱ</button>
+        <div id="chapters" role="group" aria-label="Framework stages"></div>
+      </div>
+      <figcaption id="explain"></figcaption>
+    </figure>
+  </section>
+
+  <section class="wrap" id="gallery" aria-labelledby="galleryTitle">
+    <div class="sectionHead"><h2 id="galleryTitle">Real-world demonstrations</h2></div>
+    <div id="collections"></div>
+  </section>
+</main>
+<template id="collection">
+  <section class="collection">
+    <div class="collectionHead">
+      <h3 class="categoryName"></h3>
+      <div class="cases" role="group"></div>
+    </div>
+    <article class="demo">
+      <h4 class="prompt"></h4>
+      <div class="pair">
+        <div class="panel">
+          <div class="screen preview"></div>
+        </div>
+        <div class="panel">
+          <div class="screen"><video class="robot" muted playsinline preload="none"></video></div>
+        </div>
+      </div>
+      <div class="controls">
+        <button class="play" aria-label="Pause demo" title="Pause demo">Ⅱ</button>
+        <button class="rewind" aria-label="Restart demo" title="Restart demo">↺</button>
+        <input class="timeline" type="range" aria-label="Demo timeline" min="0" max="1" step="0.02" value="0">
+        <output class="clock"></output>
+        <button class="repeat" aria-label="Loop demo" aria-pressed="false" title="Loop demo">↻</button>
+      </div>
+      <p class="status" role="status"></p>
+    </article>
+  </section>
+</template>
+</body>
+</html>
