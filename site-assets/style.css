@@ -32,6 +32,11 @@ button:focus-visible,a:focus-visible,input:focus-visible { outline: 3px solid #d
 #runner { width: .78em; height: .95em; flex-shrink: 0; overflow: visible; }
 .paperTitle { display: block; margin-top: .64em; font: 530 clamp(23px, 2.27vw, 43px)/1.16 var(--sans); letter-spacing: -.034em; text-wrap: balance; }
 @media (min-width: 801px) { .paperTitle > span { display: block; } }
+.projectCredit { margin-bottom: 14px; color: #d1dfda; font-size: clamp(14px, 1.2vw, 18px); font-weight: 700; letter-spacing: .05em; }
+.paperLinks { display: flex; flex-wrap: wrap; gap: 10px; margin-top: clamp(14px, 1.5vw, 22px); }
+.paperLink { display: inline-flex; align-items: center; gap: 12px; padding: 9px 17px; border: 1px solid #ffaa79; border-radius: 6px; color: #112a24; background: #ffaa79; font-size: 14px; font-weight: 650; transition: background .2s, border-color .2s; }
+.paperLink:hover { background: #ffd0b5; border-color: #ffd0b5; }
+.paperLink span { font-size: 16px; line-height: 1; }
 .byline { position: relative; border-top: 1px solid #ffffff30; padding: 20px 0 25px; text-align: center; }
 .byline ul { display: flex; flex-wrap: wrap; justify-content: center; padding: 0; margin: 0; list-style: none; }
 .byline sup { color: #ffb286; font-size: .72em; line-height: 0; margin-inline: .18em; }
